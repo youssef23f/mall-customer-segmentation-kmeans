@@ -30,13 +30,14 @@ Understanding customer purchasing behavior is essential for targeted marketing a
 
 ```mermaid
 flowchart LR
-    A[Mall_Customers.csv] --> B[KMeansModel Class]
-    B --> C[StandardScaler]
-    C --> D[KMeans Fit K=6]
-    D --> E[Inverse Centroids SMC]
-    D --> F[joblib Persistence]
-    F --> G[Streamlit app.py]
-    G --> H[Real-Time Cluster Prediction]
+    A["Mall_Customers.csv"] --> B["KMeansModel Class"]
+    B --> C["StandardScaler"]
+    C --> D["KMeans Fit (K=6)"]
+    D --> E["Inverse Centroids (SMC)"]
+    D --> F["joblib Persistence"]
+    F --> G["Streamlit app.py"]
+    G --> H["Real-Time Cluster Prediction"]
+```
 Data Preprocessing (StandardScaler): Normalizes feature scales ($\mu = 0, \sigma = 1$) so high-magnitude features do not dominate Euclidean distance calculations.Optimal $K$ Selection (plotter.py): Evaluates $K \in [2, 10]$ using Inertia (Elbow Method) and Silhouette Score.Model Training & Centroid Recovery: Trains KMeans(n_clusters=6, n_init=10, random_state=42) and applies inverse_transform to inspect real-world cluster centroids (SMC).Deployment (app.py): Loads serialized model.joblib and scaler.joblib with @st.cache_resource for fast, interactive predictions.
 
 📊 Model Evaluation & Visualizations1. Elbow Method (Inertia) & Silhouette AnalysisTo validate the optimal number of clusters, both within-cluster sum of squares (Inertia) and cluster separation (Silhouette Score) were evaluated across $K = 2 \dots 10$:Elbow Method (Inertia)Silhouette Score by K2. Streamlit Web Application Preview
